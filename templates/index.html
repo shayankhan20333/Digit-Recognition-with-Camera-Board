@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Digit Recognition</title>
+  </head>
+  <body>
+    <div class="container">
+      <ul>
+        <h2>TIPS for better accuracy:</h2>
+        <li>Draw with white on black background</li>
+        <li>Center your digit in the camera view and black bord</li>
+        <li>Clear canvas between predictions</li>
+      </ul>
+    </div>
+    <div class="container">
+      <div id="cameraTab" class="tabcontent" style="display: block;">
+        <button id="capture"><video id="video" autoplay></video>
+        <canvas id="canvas" style="display: none;"></canvas>
+        </button>
+    </div>
+
+      <div id="drawTab" class="tabcontent">
+        <canvas id="drawCanvas" width="280" height="280"></canvas>
+        <div class="button-group">
+          <button onclick="predictDrawing()">Predict Drawing</button>
+          <button onclick="clearCanvas()">Clear</button>
+        </div>
+      </div>
+      <div class="tab">
+        <button class="tablinks active" onclick="openTab(event, 'cameraTab')">
+          Camera
+        </button>
+        <button class="tablinks" onclick="openTab(event, 'drawTab')">
+          Draw
+        </button>
+      </div>
+    </div>
+    <!-- output container -->
+    <div class="container size">
+      <div id="result"></div>
+      <div id="loading">Processing...</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
